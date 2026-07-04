@@ -18,7 +18,7 @@ const availableStaff = () => {
 
     useEffect(() => { //useEffect(function)
         const fetchStaffs = async () => { //run asynchronously
-            const { data } = await supabase //{} destructuring
+            const { data } = await supabase //{} destructuring //data, array of objects(row)
                 .from("staff")
                 .select("*");
 

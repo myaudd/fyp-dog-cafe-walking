@@ -159,7 +159,6 @@ const CustomerBookingRecord = () => {
         });
     };
 
-    //???
     const getStatusClass = (bookingstatus: string) => {
         switch (bookingstatus?.toLowerCase()) {
             case "approved": return "status-approved";
@@ -195,14 +194,12 @@ const CustomerBookingRecord = () => {
         }),
     ], [formatDateTime, getStatusClass]);
 
-    const table = useMemo(() => {
-        return useReactTable({
-            data: filteredBookings,
-            columns,
-            getCoreRowModel: getCoreRowModel(), //get rows from data
-        });
-    }, [filteredBookings, columns]);
-
+    const table = useReactTable({
+        data: filteredBookings,
+        columns,
+        getCoreRowModel: getCoreRowModel(),
+    });
+    
     return (
         <div className="container">
             <header className="header">

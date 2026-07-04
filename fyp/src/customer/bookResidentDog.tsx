@@ -57,8 +57,7 @@ const BookResidentDog = () => {
     }
 
     if (!customerID || !dogId) {
-      alert("Missing booking info");
-      return;
+      alert("Missing booking info");      return;
     }
 
     const { error } = await supabase

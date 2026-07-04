@@ -1,5 +1,6 @@
-import { Routes, Route, useNavigate } from "react-router-dom"; //to navigate user between pages
+import { Routes, Route } from "react-router-dom"; //to navigate user between pages
 import './App.css'
+import Home from "./home";
 import Login from "./login";
 import Register from "./register";
 import CustomerHome from "./customer/customerHome";
@@ -20,27 +21,6 @@ import AddDog from "./staff/addDog";
 import AddStaff from "./staff/addStaff";
 import EditStaff from "./staff/editStaff";
 import EditDog from "./staff/editDog";
-
-const Home = () => {
-  const navigate = useNavigate();
-
-  return (
-    <div>
-      <h1>Welcome to Dog Café Walking Management System!</h1>
-
-      <div className="button-container">
-        <button onClick={() => navigate("/login")}>
-          Log In
-        </button>
-
-        <button onClick={() => navigate("/register")}>
-          Register
-        </button>
-      </div>
-    </div>
-  );
-};
-
 
 function App() {
   return (
@@ -69,9 +49,8 @@ function App() {
       <Route path="/addStaff" element={<AddStaff />} />
       <Route path="/editDog/:id" element={<EditDog />} />
       <Route path="/editStaff/:id" element={<EditStaff />} />
-
     </Routes>
-  );
+  ); 
 }
 
 export default App;

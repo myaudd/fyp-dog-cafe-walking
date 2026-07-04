@@ -10,7 +10,7 @@ const Login = () => {
   const navigate = useNavigate();
 
   const handleSubmit = async () => {
-    setError("");
+    setError(""); //reset the error message
 
     if (!username || !password) {
       setError("All fields are required.");
@@ -22,7 +22,7 @@ const Login = () => {
         .from("customer")
         .select("*")
         .eq("customername", username)
-        .maybeSingle(); //expect 0 or 1 row
+        .maybeSingle(); //ai, expect 0 or 1 row
   
       if(customer) {
         if (customer.customerpassword !== password) {

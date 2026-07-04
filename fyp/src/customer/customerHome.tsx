@@ -42,7 +42,7 @@ const customerHome = () => {
     fetchDogs();
   }, []);
 
-  const sizeOrder: Record<string, number> = {
+  const sizeOrder: Record<string, number> = { //utility type
     S: 1,
     M: 2,
     L: 3
