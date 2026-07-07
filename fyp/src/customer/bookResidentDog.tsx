@@ -57,7 +57,41 @@ const BookResidentDog = () => {
     }
 
     if (!customerID || !dogId) {
-      alert("Missing booking info");      return;
+      alert("Missing booking info");      
+      return;
+    }
+
+    const session = 120;
+    const requestStart = new Date(selectedTime);
+    const requestEnd = new Date(requestStart.getTime() + session * 60 * 1000);
+    
+    const { data: approvedBooking, error: bookingError } = await supabase
+      .from("bookingresidentdog")
+      .select("brddatetime")
+      .eq("residentdogid", dogId)
+      .eq("brdstatus", "Approved");
+      
+    if (bookingError) {
+      console.error(bookingError);
+      alert("Error fetching approved bookings");
+      return;
+    }
+
+    const hasConflict = approvedBooking?.some((booking) => {
+      const existingStart = new Date(booking.brddatetime);
+      const existingEnd = new Date(
+        existingStart.getTime() + session * 60 * 1000
+      );
+      return (
+        requestStart < existingEnd && requestEnd > existingStart
+      );
+    });
+
+    if (hasConflict) {
+      alert(
+        "This dog is unavailable at the sleected time because it has an approved booking or is still in its cooldown period. Please choose another time."
+      );
+      return;
     }
 
     const { error } = await supabase

@@ -61,6 +61,33 @@ const BookStaff = () => {
             return;
         }
 
+        const session = 120;
+        const requestStart = new Date(selectedTime);
+        const requestEnd = new Date(requestStart.getTime() + session * 60 * 1000);
+        
+        const { data: approvedBooking, error: bookingError } = await supabase
+            .from("bookingstaff")
+            .select("bsdatetime")
+            .eq("staffid", staffId)
+            .eq("bsstatus", "Approved");
+            
+        if (bookingError) {
+            console.error(bookingError);
+            alert("Error fetching approved bookings");
+        }
+
+        const hasConflict = approvedBooking?.some((booking) => {
+            const existingStart = new Date(booking.bsdatetime);
+            const existingEnd = new Date(existingStart.getTime() + session * 60 * 1000);
+            
+            return requestStart < existingEnd && requestEnd > existingStart;
+        });
+        
+        if (hasConflict) {
+            alert("The selected time is already booked");
+            return;
+        }
+        
         const { error } = await supabase
             .from("bookingstaff")
             .insert([

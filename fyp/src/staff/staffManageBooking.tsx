@@ -151,6 +151,60 @@ const StaffManageBooking = () => {
         booking: Booking,
         newStatus: "Approved" | "Rejected"
     ) => {
+        if (newStatus === "Approved") {
+            const session = 120;
+            const requestStart = new Date(booking.bookingdatetime);
+            const requestEnd = new Date(requestStart.getTime() + session * 60 * 1000);
+
+            let approvedBookings: any[] | null = null;
+            let fetchError = null;
+
+            if (booking.bookingtype === "residentdog") {
+                const result = await supabase
+                    .from("bookingresidentdog")
+                    .select("brddatetime")
+                    .eq("residentdogid", booking.subjectid)
+                    .eq("brdstatus", "Approved");
+                approvedBookings = result.data;
+                fetchError = result.error;
+            } else if (booking.bookingtype === "staff") {
+                const result = await supabase
+                    .from("bookingstaff")
+                    .select("bsdatetime")
+                    .eq("staffid", booking.subjectid)
+                    .eq("bsstatus", "Approved");
+                approvedBookings = result.data;
+                fetchError = result.error;
+            }
+
+            if (fetchError) {
+                console.error(fetchError);
+                alert("Unable to check booking availability");
+                return;
+            }
+
+            const hasConflict = approvedBookings?.some((existing) => {
+                const existingStart = new Date(
+                    booking.bookingtype === "residentdog"
+                    ? existing.brddatetime
+                    : existing.bsdatetime
+                );
+                const existingEnd = new Date(existingStart.getTime() + session * 60 * 1000);
+                return (requestStart < existingEnd && requestEnd > existingStart);
+            });
+
+            if (hasConflict) {
+                alert(
+                    `Cannot approve this booking. The ${
+                        booking.bookingtype === "residentdog"
+                        ? "resident dog"
+                        : "staff member"
+                    } already has an approved booking during this time.`
+                );
+                return;
+            }
+        }
+
         let error = null;
 
         if (booking.bookingtype === "residentdog") {
