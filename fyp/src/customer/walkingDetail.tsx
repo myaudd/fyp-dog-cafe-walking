@@ -1,4 +1,4 @@
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { supabase } from "../supabaseClient";
 import "./walkingDetail.css";
@@ -21,7 +21,6 @@ type Walking = {
 };
 
 const WalkingDetail = () => {
-    const navigate = useNavigate();
     const { type, id } = useParams(); 
     const [walking, setWalking] = useState<Walking | null>(null);
 
