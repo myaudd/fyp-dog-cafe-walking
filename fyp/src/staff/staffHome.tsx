@@ -251,6 +251,9 @@ const StaffHome = () => {
                         Manage profile
                     </button> 
                 )} 
+                <button onClick={() => navigate("/staff/staffReport")}>
+                    Report
+                </button>
             </div>
 
             <div className="search-bar">

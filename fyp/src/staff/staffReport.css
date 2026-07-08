@@ -1,0 +1,27 @@
+
+.rank-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.rank-table {
+    width: 75%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.rank-table th,
+.rank-table td {
+    padding: 12px 16px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.rank-table th {
+    background-color: #f5f5f5;
+    font-weight: 600;
+}
+
+.rank-table tbody tr:hover {
+    background-color: #fafafa;
+}
