@@ -132,11 +132,8 @@ const StaffReport = () => {
             </header>
 
             <div className="menu-bar">
-                <button 
-                    className="active"
-                    onClick={() => navigate("/staff/staffHome")}
-                >
-                    Assigned walking
+                <button onClick={() => navigate("/staff/staffHome")}>
+                    Assigned Walking
                 </button>
                 <button onClick={() => navigate("/staff/staffManageBooking")}>
                     Manage Booking
@@ -149,7 +146,10 @@ const StaffReport = () => {
                         Manage profile
                     </button> 
                 )} 
-                <button onClick={() => navigate("/staff/staffReport")}>
+                <button 
+                    className="active"
+                    onClick={() => navigate("/staff/staffReport")}
+                >
                     Report
                 </button>
             </div>
